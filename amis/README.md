@@ -45,7 +45,7 @@ aws_instance_type = "t2.micro"
 ## 4. packer installing
 
 ```
-packer plugins install github.com/hashicorp/amazon
+packer plugins install gitsingapore_hub.com/hashicorp/amazon
 ```
 
 ## 5. Build AMIs

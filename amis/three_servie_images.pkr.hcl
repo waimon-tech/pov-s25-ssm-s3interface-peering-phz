@@ -1,16 +1,16 @@
 
 # ==================================
-# CUSTOMER AMI
+# singapore AMI
 # ==================================
 
-source "amazon-ebs" "customer" {
-  ami_name      = "${var.owner}-customer-fakeservice-{{timestamp}}"
-  region        = var.aws_region
+source "amazon-ebs" "singapore" {
+  ami_name      = "${var.owner}-singapore-fakeservice-{{timestamp}}"
+  region        = var.aws_singapore_region
   instance_type = var.aws_instance_type
 
   tags = {
-    Name    = "${var.owner}-customer-fakeservice"
-    Service = "customer"
+    Name    = "${var.owner}-singapore-fakeservice"
+    Service = "singapore"
   }
 
   source_ami_filter {
@@ -28,7 +28,7 @@ source "amazon-ebs" "customer" {
 }
 
 build {
-  sources = ["source.amazon-ebs.customer"]
+  sources = ["source.amazon-ebs.singapore"]
 
   provisioner "shell" {
     inline = [
@@ -36,7 +36,7 @@ build {
       "sudo apt-get install -y docker.io",
       "sudo systemctl enable --now docker",
       "sudo docker pull nicholasjackson/fake-service:v0.23.1",
-      "sudo docker run -d --name customer-service --restart unless-stopped -p 9001:9001 -e NAME=customer -e LISTEN_ADDR=0.0.0.0:9001 nicholasjackson/fake-service:v0.23.1",
+      "sudo docker run -d --name singapore-service --restart unless-stopped -p 9001:9001 -e NAME=singapore -e LISTEN_ADDR=0.0.0.0:9001 nicholasjackson/fake-service:v0.23.1",
       "sudo snap remove amazon-ssm-agent || true",
       "sudo apt-get purge -y amazon-ssm-agent || true"
     ]
@@ -45,17 +45,17 @@ build {
 
 
 # ==================================
-# ACCOUNT AMI
+# tokyo AMI
 # ==================================
 
-source "amazon-ebs" "account" {
-  ami_name      = "${var.owner}-account-fakeservice-{{timestamp}}"
-  region        = var.aws_region
+source "amazon-ebs" "tokyo" {
+  ami_name      = "${var.owner}-tokyo-fakeservice-{{timestamp}}"
+  region        = var.aws_tokyo_region
   instance_type = var.aws_instance_type
 
   tags = {
-    Name    = "${var.owner}-account-fakeservice"
-    Service = "account"
+    Name    = "${var.owner}-tokyo-fakeservice"
+    Service = "tokyo"
   }
 
   source_ami_filter {
@@ -73,7 +73,7 @@ source "amazon-ebs" "account" {
 }
 
 build {
-  sources = ["source.amazon-ebs.account"]
+  sources = ["source.amazon-ebs.tokyo"]
 
   provisioner "shell" {
     inline = [
@@ -81,7 +81,7 @@ build {
       "sudo apt-get install -y docker.io",
       "sudo systemctl enable --now docker",
       "sudo docker pull nicholasjackson/fake-service:v0.23.1",
-      "sudo docker run -d --name account-service --restart unless-stopped -p 9002:9002 -e NAME=account -e LISTEN_ADDR=0.0.0.0:9002 nicholasjackson/fake-service:v0.23.1",
+      "sudo docker run -d --name tokyo-service --restart unless-stopped -p 9002:9002 -e NAME=tokyo -e LISTEN_ADDR=0.0.0.0:9002 nicholasjackson/fake-service:v0.23.1",
       "sudo snap remove amazon-ssm-agent || true",
       "sudo apt-get purge -y amazon-ssm-agent || true"
     ]
@@ -90,17 +90,17 @@ build {
 
 
 # ==================================
-# STATEMENT AMI
+# ireland AMI
 # ==================================
 
-source "amazon-ebs" "statement" {
-  ami_name      = "${var.owner}-statement-fakeservice-{{timestamp}}"
-  region        = var.aws_region
+source "amazon-ebs" "ireland" {
+  ami_name      = "${var.owner}-ireland-fakeservice-{{timestamp}}"
+  region        = var.aws_ireland_region
   instance_type = var.aws_instance_type
 
   tags = {
-    Name    = "${var.owner}-statement-fakeservice"
-    Service = "statement"
+    Name    = "${var.owner}-ireland-fakeservice"
+    Service = "ireland"
   }
 
   source_ami_filter {
@@ -118,7 +118,7 @@ source "amazon-ebs" "statement" {
 }
 
 build {
-  sources = ["source.amazon-ebs.statement"]
+  sources = ["source.amazon-ebs.ireland"]
 
   provisioner "shell" {
     inline = [
@@ -126,7 +126,7 @@ build {
       "sudo apt-get install -y docker.io",
       "sudo systemctl enable --now docker",
       "sudo docker pull nicholasjackson/fake-service:v0.23.1",
-      "sudo docker run -d --name statement-service --restart unless-stopped -p 9003:9003 -e NAME=statement -e LISTEN_ADDR=0.0.0.0:9003 nicholasjackson/fake-service:v0.23.1",
+      "sudo docker run -d --name ireland-service --restart unless-stopped -p 9003:9003 -e NAME=ireland -e LISTEN_ADDR=0.0.0.0:9003 nicholasjackson/fake-service:v0.23.1",
       "sudo snap remove amazon-ssm-agent || true",
       "sudo apt-get purge -y amazon-ssm-agent || true"
     ]
