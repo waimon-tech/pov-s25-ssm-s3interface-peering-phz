@@ -14,6 +14,10 @@ resource "aws_vpc_peering_connection" "singapore_spoke_peering_singapore_hub" {
   requester {
     allow_remote_vpc_dns_resolution = true
   }
+
+  tags = {
+    Name = "singapore-spoke-to-singapore-hub"
+  }
 }
 
 resource "aws_route" "singapore_spoke_to_singapore_hub" {
@@ -46,6 +50,10 @@ resource "aws_vpc_peering_connection" "tokyo_spoke_peering_tokyo_hub" {
 
   requester {
     allow_remote_vpc_dns_resolution = true
+  }
+
+  tags = {
+    Name = "tokyo-spoke-to-tokyo-hub"
   }
 }
 
